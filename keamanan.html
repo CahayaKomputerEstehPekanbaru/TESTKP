@@ -5,186 +5,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Keamanan & Login Admin - CAHAYA KOMPUTER</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
     <style>
-        /* Desain Visual Dasar (Hampir sama, hanya fokus pada input password) */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            text-align: center;
-            background-color: #f0f4f8; 
-            color: #333;
-        }
-        .hero {
-            position: relative;
-            width: 100%;
-            min-height: 200px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #e11d48; 
-        }
-        .hero-text {
-            position: absolute;
-            z-index: 2;
-            color: white;
-            padding: 20px 30px;
-            font-size: 1.6rem; 
-            font-weight: 800;
-        }
-        main {
-            padding: 40px 20px;
-            max-width: 600px;
-            margin: 30px auto;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
-            text-align: left;
-        }
-        main h2 {
-            color: #e11d48;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #ffaaaf;
-            padding-bottom: 10px;
-            text-align: center;
-        }
-        .login-box {
-            background: #f8f8ff;
-            border: 1px solid #ffaaaf;
-            padding: 25px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            text-align: center;
-        }
-        /* Style untuk Tombol */
-        #login-btn, #logout-btn, #change-pass-btn, #submit-change-pass, #submit-login-btn, #send-otp-btn {
-            background: #28a745;
-            color: white;
-            padding: 10px 25px;
-            border-radius: 25px; 
-            text-decoration: none;
-            font-size: 1rem;
-            font-weight: 600;
-            border: 2px solid #28a745;
-            transition: background 0.2s, transform 0.2s;
-            cursor: pointer;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            margin-top: 15px;
-            margin-right: 10px;
-        }
-        #logout-btn {
-            background: #e11d48;
-            border-color: #e11d48;
-        }
-        #change-pass-btn {
-            background: #007bff;
-            border-color: #007bff;
-        }
-        #login-btn:hover { background: #218838; border-color: #218838; transform: translateY(-1px); }
-        #logout-btn:hover { background: #c5163a; border-color: #c5163a; transform: translateY(-1px); }
-        #change-pass-btn:hover { background: #0069d9; border-color: #0069d9; transform: translateY(-1px); }
-
-        .security-info {
-            margin-top: 20px;
-            border-left: 5px solid #e11d48; 
-            padding: 10px 15px;
-            background: #ffe3e6;
-            color: #e11d48;
-            font-size: 0.9em;
-            text-align: left;
-        }
-        .security-info strong {
-            color: #333;
-        }
-        /* Style untuk Form Ganti Password dan Login */
-        #change-password-form, #login-form-container {
-            border: 1px solid #ccc;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 20px;
-            text-align: left;
-        }
-        #change-password-form input, #login-form-container input {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 10px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-sizing: border-box;
-        }
-        
-        /* CSS Tambahan untuk Input Password dengan Toggle */
-        .password-container {
-            position: relative;
-            margin-bottom: 10px; /* Jarak antar input */
-        }
-        .password-container input[type="password"],
-        .password-container input[type="text"] {
-            padding-right: 40px; /* Memberi ruang untuk ikon */
-            margin-bottom: 0; /* Hapus margin bawah default dari input */
-        }
-        .toggle-password {
-            position: absolute;
-            right: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            cursor: pointer;
-            color: #888;
-            padding: 5px;
-        }
-        .toggle-password:hover {
-            color: #333;
-        }
-
-        /* Tombol panah kembali ke Beranda (kiri atas) */
-        .back-btn {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            z-index: 100;
-            width: 44px;
-            height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: white;
-            color: #e11d48;
-            border-radius: 50%;
-            text-decoration: none;
-            font-size: 1.2rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-            transition: background 0.2s, color 0.2s, transform 0.2s;
-        }
-        .back-btn:hover {
-            background: #e11d48;
-            color: white;
-            transform: translateX(-2px);
-        }
-
-
-        /* ---- Tambahan untuk alur OTP ---- */
-        .step-title { margin:0 0 6px; color:#28a745; }
-        .step-hint { font-size:.9em; color:#666; margin:0 0 12px; }
-        #otp-code { letter-spacing:8px; text-align:center; font-size:1.3rem; font-weight:700; }
-        .link-row { display:flex; justify-content:space-between; gap:10px; margin-top:12px; font-size:.9em; }
-        .link-btn { background:none; border:none; color:#007bff; cursor:pointer; padding:0; text-decoration:underline; font-size:1em; margin:0 !important; box-shadow:none !important; }
-        .link-btn:disabled { color:#999; cursor:not-allowed; text-decoration:none; }
-        #login-message { margin-top:12px; font-size:.92em; font-weight:600; min-height:1.2em; }
-        #login-message.error { color:#e11d48; }
-        #login-message.ok { color:#28a745; }
-        #send-otp-btn { margin-right:0 !important; }
+        body{text-align:center;min-height:100vh;background:linear-gradient(135deg,#1239c9,#4f46e5 55%,#9333ea);background-attachment:fixed;position:relative;overflow-x:hidden}
+        body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 2px,transparent 2px);background-size:28px 28px;pointer-events:none}
+        .blob{position:fixed}
+        .sec-hero{position:relative;z-index:2;padding:38px 20px 0;color:#fff}
+        .sec-hero .art{width:220px;margin:0 auto;filter:drop-shadow(0 16px 22px rgba(0,0,0,.35));animation:float 6s ease-in-out infinite}
+        .sec-hero h1{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:900;margin:14px 0 4px}
+        .sec-hero p{margin:0;opacity:.9}
+        .back-btn{position:fixed;top:16px;left:16px;z-index:100;width:46px;height:46px;display:grid;place-items:center;background:#fff;color:var(--b1);border-radius:50%;text-decoration:none;font-size:1.15rem;box-shadow:0 6px 16px rgba(0,0,0,.3);transition:.2s}
+        .back-btn:hover{background:var(--coral);color:#fff;transform:translateX(-3px)}
+        main{position:relative;z-index:2;max-width:520px;margin:22px auto 50px;padding:30px 26px;background:rgba(255,255,255,.96);border-radius:28px;box-shadow:0 24px 60px rgba(10,10,60,.4);text-align:left}
+        main h2{text-align:center;color:var(--b1);font-weight:900;margin-bottom:14px}
+        .security-info{background:#eef2ff;border-left:5px solid var(--b2);border-radius:12px;padding:10px 14px;color:var(--ink);font-size:.9em;margin-bottom:18px}
+        .login-box{text-align:center}
+        #status-display{display:block;width:fit-content;margin:0 auto 14px;padding:6px 18px;border-radius:999px;background:#f3f4f8;font-weight:800;margin-bottom:14px}
+        #login-form-container,#change-password-form{text-align:left;border:2px solid #e3e8ff;border-radius:20px;padding:20px;margin-top:14px;background:#f9fbff}
+        .step-title{margin:0 0 4px;color:var(--b1)}
+        .step-hint{font-size:.9em;color:var(--mut);margin:0 0 10px}
+        #login-btn,#logout-btn,#change-pass-btn,#submit-change-pass,#submit-login-btn,#send-otp-btn{border:0;color:#fff;padding:12px 28px;border-radius:999px;font-size:1rem;font-weight:700;cursor:pointer;margin:8px 8px 0 0;background:linear-gradient(135deg,var(--b1),var(--b2));box-shadow:0 8px 18px rgba(29,78,255,.35);transition:.2s}
+        #logout-btn{background:linear-gradient(135deg,#e11d48,#fb7185);box-shadow:0 8px 18px rgba(225,29,72,.35)}
+        #change-pass-btn{background:linear-gradient(135deg,#0ea5e9,#6366f1)}
+        #login-btn:hover,#logout-btn:hover,#change-pass-btn:hover,#submit-change-pass:hover,#submit-login-btn:hover,#send-otp-btn:hover{transform:translateY(-2px)}
+        #send-otp-btn,#submit-login-btn{width:100%;margin-right:0}
+        #otp-code{letter-spacing:10px;text-align:center;font-size:1.4rem;font-weight:800}
+        .password-container{position:relative}
+        .password-container input{padding-right:44px;margin-bottom:12px}
+        .toggle-password{position:absolute;right:14px;top:22px;transform:translateY(-50%);cursor:pointer;color:#8b93b8}
+        .toggle-password:hover{color:var(--ink)}
+        .link-row{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:.9em}
+        .link-btn{background:none;border:0;color:var(--b1);cursor:pointer;padding:0;text-decoration:underline;font-size:1em;font-weight:600}
+        .link-btn:disabled{color:#999;cursor:not-allowed;text-decoration:none}
+        #login-message{margin-top:12px;font-size:.92em;font-weight:700;min-height:1.2em}
+        #login-message.error{color:#e11d48}#login-message.ok{color:#0d9a77}
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
 </head>
 <body>
-    <section class="hero">
-        <a href="index.html" class="back-btn" title="Kembali ke Beranda" aria-label="Kembali ke Beranda"><i class="fas fa-arrow-left"></i></a>
-        <div class="hero-text">KEAMANAN & AKSES ADMIN</div>
-    </section>
+    <div class="blob" style="width:260px;height:260px;left:-80px;top:20%"></div><div class="blob" style="width:180px;height:180px;right:-40px;bottom:10%"></div>
+    <a href="index.html" class="back-btn" title="Kembali ke Beranda" aria-label="Kembali ke Beranda"><i class="fas fa-arrow-left"></i></a>
+    <section class="sec-hero"><div class="art" data-art="laptop:5"></div><h1>Akses Admin</h1><p>Cahaya Komputer &bull; Area Terlindungi</p></section>
 
 
     <main>
-        <h2>Akses Keamanan Data Website</h2>
+        <h2>Login Admin</h2>
         <div class="security-info">
             <strong>Login 3 langkah:</strong> (1) masukkan email admin, (2) masukkan kode OTP 6 digit yang dikirim ke email, (3) masukkan password admin.
         </div>
@@ -243,12 +108,13 @@
         </div>
     </main>
 
+    <script src="art.js"></script>
     <script src="auth.js"></script>
     <script>
         // =====================================================
         // KONFIGURASI  (ISI BAGIAN INI)
         // =====================================================
-        const ADMIN_EMAIL = 'emailadmin@gmail.com';        // <-- email admin yang boleh login
+        const ADMIN_EMAILS = ['emailadmin1@gmail.com', 'emailadmin2@gmail.com']; // <-- email admin yang boleh login
         const EMAILJS_PUBLIC_KEY  = 'ISI_PUBLIC_KEY';      // <-- dari EmailJS > Account
         const EMAILJS_SERVICE_ID  = 'ISI_SERVICE_ID';      // <-- dari EmailJS > Email Services
         const EMAILJS_TEMPLATE_ID = 'ISI_TEMPLATE_ID';     // <-- dari EmailJS > Email Templates
@@ -366,7 +232,7 @@
         function handleEmailSubmit(event) {
             event.preventDefault();
             const email = emailInput.value.trim().toLowerCase();
-            if (email !== ADMIN_EMAIL.toLowerCase()) {
+            if (!ADMIN_EMAILS.map(e => e.toLowerCase()).includes(email)) {
                 // Pesan dibuat umum agar tidak membocorkan email mana yang valid
                 showMessage('Email tidak terdaftar sebagai admin.', 'error');
                 return;

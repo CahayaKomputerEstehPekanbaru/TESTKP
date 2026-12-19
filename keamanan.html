@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keamanan & Login Admin - CAHAYA KOMPUTER</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Desain Visual Dasar (Hampir sama, hanya fokus pada input password) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            background-color: #f0f4f8; 
+            color: #333;
+        }
+        .hero {
+            position: relative;
+            width: 100%;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e11d48; 
+        }
+        .hero-text {
+            position: absolute;
+            z-index: 2;
+            color: white;
+            padding: 20px 30px;
+            font-size: 1.6rem; 
+            font-weight: 800;
+        }
+        main {
+            padding: 40px 20px;
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+        main h2 {
+            color: #e11d48;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ffaaaf;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+        .login-box {
+            background: #f8f8ff;
+            border: 1px solid #ffaaaf;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        /* Style untuk Tombol */
+        #login-btn, #logout-btn, #change-pass-btn, #submit-change-pass, #submit-login-btn, #send-otp-btn {
+            background: #28a745;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px; 
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            border: 2px solid #28a745;
+            transition: background 0.2s, transform 0.2s;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-top: 15px;
+            margin-right: 10px;
+        }
+        #logout-btn {
+            background: #e11d48;
+            border-color: #e11d48;
+        }
+        #change-pass-btn {
+            background: #007bff;
+            border-color: #007bff;
+        }
+        #login-btn:hover { background: #218838; border-color: #218838; transform: translateY(-1px); }
+        #logout-btn:hover { background: #c5163a; border-color: #c5163a; transform: translateY(-1px); }
+        #change-pass-btn:hover { background: #0069d9; border-color: #0069d9; transform: translateY(-1px); }
+
+        .security-info {
+            margin-top: 20px;
+            border-left: 5px solid #e11d48; 
+            padding: 10px 15px;
+            background: #ffe3e6;
+            color: #e11d48;
+            font-size: 0.9em;
+            text-align: left;
+        }
+        .security-info strong {
+            color: #333;
+        }
+        /* Style untuk Form Ganti Password dan Login */
+        #change-password-form, #login-form-container {
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        #change-password-form input, #login-form-container input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        
+        /* CSS Tambahan untuk Input Password dengan Toggle */
+        .password-container {
+            position: relative;
+            margin-bottom: 10px; /* Jarak antar input */
+        }
+        .password-container input[type="password"],
+        .password-container input[type="text"] {
+            padding-right: 40px; /* Memberi ruang untuk ikon */
+            margin-bottom: 0; /* Hapus margin bawah default dari input */
+        }
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #888;
+            padding: 5px;
+        }
+        .toggle-password:hover {
+            color: #333;
+        }
+
+        /* Tombol panah kembali ke Beranda (kiri atas) */
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: #e11d48;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+            transition: background 0.2s, color 0.2s, transform 0.2s;
+        }
+        .back-btn:hover {
+            background: #e11d48;
+            color: white;
+            transform: translateX(-2px);
+        }
+
+
+        /* ---- Tambahan untuk alur OTP ---- */
+        .step-title { margin:0 0 6px; color:#28a745; }
+        .step-hint { font-size:.9em; color:#666; margin:0 0 12px; }
+        #otp-code { letter-spacing:8px; text-align:center; font-size:1.3rem; font-weight:700; }
+        .link-row { display:flex; justify-content:space-between; gap:10px; margin-top:12px; font-size:.9em; }
+        .link-btn { background:none; border:none; color:#007bff; cursor:pointer; padding:0; text-decoration:underline; font-size:1em; margin:0 !important; box-shadow:none !important; }
+        .link-btn:disabled { color:#999; cursor:not-allowed; text-decoration:none; }
+        #login-message { margin-top:12px; font-size:.92em; font-weight:600; min-height:1.2em; }
+        #login-message.error { color:#e11d48; }
+        #login-message.ok { color:#28a745; }
+        #send-otp-btn { margin-right:0 !important; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+</head>
+<body>
+    <section class="hero">
+        <a href="index.html" class="back-btn" title="Kembali ke Beranda" aria-label="Kembali ke Beranda"><i class="fas fa-arrow-left"></i></a>
+        <div class="hero-text">KEAMANAN & AKSES ADMIN</div>
+    </section>
+
+
+    <main>
+        <h2>Akses Keamanan Data Website</h2>
+        <div class="security-info">
+            <strong>Login 3 langkah:</strong> (1) masukkan email admin, (2) masukkan kode OTP 6 digit yang dikirim ke email, (3) masukkan password admin.
+        </div>
+
+        <div class="login-box">
+            <p style="font-weight:bold; color:#555;">Status Akses Admin:</p>
+            <div id="status-display" style="font-size:1.1em; color:#e11d48; font-weight:700;">Anda belum Login.</div>
+
+            <div id="login-form-container" style="display:none; margin-top: 15px;">
+                <!-- LANGKAH 1: Email -->
+                <form id="email-form">
+                    <h3 class="step-title">Langkah 1: Email Admin</h3>
+                    <p class="step-hint">Kode OTP akan dikirim ke email ini.</p>
+                    <input type="email" id="login-email" placeholder="Masukkan Email Admin" autocomplete="email" required>
+                    <button id="send-otp-btn" type="submit" class="btn-green">Kirim Kode OTP</button>
+                </form>
+
+                <!-- LANGKAH 2: OTP + Password -->
+                <form id="otp-form" style="display:none;">
+                    <h3 class="step-title">Langkah 2: Kode OTP & Password</h3>
+                    <p class="step-hint" id="otp-sent-info"></p>
+                    <input type="text" id="otp-code" placeholder="000000" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+                    <div class="password-container">
+                        <input type="password" id="login-password" placeholder="Masukkan Password Admin" required>
+                        <i class="fas fa-eye toggle-password" data-target="login-password"></i>
+                    </div>
+                    <button id="submit-login-btn" type="submit" style="margin-right: 0;">Masuk</button>
+                    <div class="link-row">
+                        <button type="button" id="resend-otp-btn" class="link-btn">Kirim ulang OTP</button>
+                        <button type="button" id="change-email-btn" class="link-btn">Ganti email</button>
+                    </div>
+                </form>
+                <div id="login-message"></div>
+            </div>
+            <button id="login-btn">Login Admin</button>
+            <button id="logout-btn" style="display:none;">Logout Admin</button>
+            <button id="change-pass-btn" style="display:none;">Ganti Password</button>
+
+            <div id="change-password-form" style="display:none;">
+                <h3 style="margin-top:0; color:#007bff;">Ganti Password Admin</h3>
+                <div class="password-container">
+                    <input type="password" id="old-password" placeholder="Password Lama" required>
+                    <i class="fas fa-eye toggle-password" data-target="old-password"></i>
+                </div>
+                <div class="password-container">
+                    <input type="password" id="new-password" placeholder="Password Baru" required>
+                    <i class="fas fa-eye toggle-password" data-target="new-password"></i>
+                </div>
+                <div class="password-container">
+                    <input type="password" id="confirm-password" placeholder="Konfirmasi Password Baru" required>
+                    <i class="fas fa-eye toggle-password" data-target="confirm-password"></i>
+                </div>
+                
+                <button id="submit-change-pass">Simpan Password Baru</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="auth.js"></script>
+    <script>
+        // =====================================================
+        // KONFIGURASI  (ISI BAGIAN INI)
+        // =====================================================
+        const ADMIN_EMAIL = 'emailadmin@gmail.com';        // <-- email admin yang boleh login
+        const EMAILJS_PUBLIC_KEY  = 'ISI_PUBLIC_KEY';      // <-- dari EmailJS > Account
+        const EMAILJS_SERVICE_ID  = 'ISI_SERVICE_ID';      // <-- dari EmailJS > Email Services
+        const EMAILJS_TEMPLATE_ID = 'ISI_TEMPLATE_ID';     // <-- dari EmailJS > Email Templates
+
+        const OTP_EXPIRE_MS   = 5 * 60 * 1000; // OTP berlaku 5 menit
+        const OTP_MAX_ATTEMPT = 3;             // maksimal salah input OTP
+        const RESEND_COOLDOWN = 60;            // detik jeda kirim ulang
+
+        const DEFAULT_PASSWORD = 'CahayaKomputer2025';
+        const STORAGE_KEY_PASS = 'adminPasswordPlaintext';
+        if (!localStorage.getItem(STORAGE_KEY_PASS)) {
+            localStorage.setItem(STORAGE_KEY_PASS, DEFAULT_PASSWORD);
+        }
+
+        if (window.emailjs) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+        // ---- Elemen ----
+        const loginBtn = document.getElementById('login-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const changePassBtn = document.getElementById('change-pass-btn');
+        const changePassForm = document.getElementById('change-password-form');
+        const submitChangePassBtn = document.getElementById('submit-change-pass');
+        const statusDisplay = document.getElementById('status-display');
+        const loginFormContainer = document.getElementById('login-form-container');
+        const emailForm = document.getElementById('email-form');
+        const otpForm = document.getElementById('otp-form');
+        const emailInput = document.getElementById('login-email');
+        const otpInput = document.getElementById('otp-code');
+        const loginPasswordInput = document.getElementById('login-password');
+        const sendOtpBtn = document.getElementById('send-otp-btn');
+        const resendBtn = document.getElementById('resend-otp-btn');
+        const changeEmailBtn = document.getElementById('change-email-btn');
+        const otpSentInfo = document.getElementById('otp-sent-info');
+        const messageBox = document.getElementById('login-message');
+
+        // ---- State OTP (hanya di memori, tidak disimpan ke storage) ----
+        let otpState = null; // { code, expiresAt, attempts, email }
+        let resendTimer = null;
+
+        function showMessage(text, type) {
+            messageBox.textContent = text || '';
+            messageBox.className = type || '';
+        }
+
+        function checkAdminStatus() {
+            if (AuthUI.isAdminLoggedIn()) {
+                statusDisplay.innerHTML = '<span style="color:#28a745;">Akses Admin <strong>AKTIF</strong></span>';
+                loginBtn.style.display = 'none';
+                loginFormContainer.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+                changePassBtn.style.display = 'inline-block';
+            } else {
+                statusDisplay.innerHTML = '<span style="color:#e11d48;">Anda belum Login.</span>';
+                loginBtn.style.display = 'inline-block';
+                loginFormContainer.style.display = 'none';
+                logoutBtn.style.display = 'none';
+                changePassBtn.style.display = 'none';
+                changePassForm.style.display = 'none';
+            }
+        }
+
+        // ---- Generate OTP 6 digit (acak kriptografis) ----
+        function generateOtp() {
+            const arr = new Uint32Array(1);
+            crypto.getRandomValues(arr);
+            return String(arr[0] % 1000000).padStart(6, '0');
+        }
+
+        function startResendCooldown() {
+            let left = RESEND_COOLDOWN;
+            resendBtn.disabled = true;
+            clearInterval(resendTimer);
+            resendBtn.textContent = `Kirim ulang OTP (${left}d)`;
+            resendTimer = setInterval(() => {
+                left--;
+                if (left <= 0) {
+                    clearInterval(resendTimer);
+                    resendBtn.disabled = false;
+                    resendBtn.textContent = 'Kirim ulang OTP';
+                } else {
+                    resendBtn.textContent = `Kirim ulang OTP (${left}d)`;
+                }
+            }, 1000);
+        }
+
+        async function sendOtp(email) {
+            const code = generateOtp();
+            sendOtpBtn.disabled = true;
+            sendOtpBtn.textContent = 'Mengirim...';
+            showMessage('Mengirim kode OTP...', '');
+            try {
+                await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+                    to_email: email,
+                    otp_code: code,
+                    expire_minutes: String(OTP_EXPIRE_MS / 60000)
+                });
+                otpState = { code, expiresAt: Date.now() + OTP_EXPIRE_MS, attempts: 0, email };
+                emailForm.style.display = 'none';
+                otpForm.style.display = 'block';
+                otpSentInfo.textContent = 'Kode OTP dikirim ke ' + email + '. Berlaku ' + (OTP_EXPIRE_MS / 60000) + ' menit.';
+                showMessage('OTP terkirim. Cek inbox atau folder Spam.', 'ok');
+                otpInput.value = '';
+                otpInput.focus();
+                startResendCooldown();
+            } catch (err) {
+                console.error('EmailJS error:', err);
+                showMessage('Gagal mengirim OTP. Periksa koneksi atau konfigurasi EmailJS.', 'error');
+            } finally {
+                sendOtpBtn.disabled = false;
+                sendOtpBtn.textContent = 'Kirim Kode OTP';
+            }
+        }
+
+        // ---- Langkah 1: submit email ----
+        function handleEmailSubmit(event) {
+            event.preventDefault();
+            const email = emailInput.value.trim().toLowerCase();
+            if (email !== ADMIN_EMAIL.toLowerCase()) {
+                // Pesan dibuat umum agar tidak membocorkan email mana yang valid
+                showMessage('Email tidak terdaftar sebagai admin.', 'error');
+                return;
+            }
+            sendOtp(email);
+        }
+
+        // ---- Langkah 2: verifikasi OTP + password ----
+        function handleLogin(event) {
+            event.preventDefault();
+            if (!otpState) { showMessage('Silakan minta kode OTP terlebih dahulu.', 'error'); return; }
+
+            if (Date.now() > otpState.expiresAt) {
+                otpState = null;
+                showMessage('Kode OTP sudah kedaluwarsa. Klik "Kirim ulang OTP".', 'error');
+                return;
+            }
+
+            if (otpInput.value.trim() !== otpState.code) {
+                otpState.attempts++;
+                if (otpState.attempts >= OTP_MAX_ATTEMPT) {
+                    otpState = null;
+                    showMessage('Terlalu banyak salah OTP. Silakan kirim ulang OTP.', 'error');
+                } else {
+                    showMessage('Kode OTP salah. Sisa percobaan: ' + (OTP_MAX_ATTEMPT - otpState.attempts), 'error');
+                }
+                return;
+            }
+
+            if (loginPasswordInput.value !== localStorage.getItem(STORAGE_KEY_PASS)) {
+                showMessage('Password salah.', 'error');
+                loginPasswordInput.value = '';
+                return;
+            }
+
+            // Sukses: OTP benar + password benar
+            const email = otpState.email;
+            otpState = null;
+            sessionStorage.setItem('adminAccess', 'true');
+            sessionStorage.setItem('adminEmail', email);
+            alert('Login Admin Berhasil! Anda sekarang memiliki akses edit.');
+            window.location.href = 'produk_dan_perbaikan.html';
+        }
+
+        function resetLoginFlow() {
+            otpState = null;
+            clearInterval(resendTimer);
+            emailForm.style.display = 'block';
+            otpForm.style.display = 'none';
+            otpInput.value = '';
+            loginPasswordInput.value = '';
+            showMessage('', '');
+        }
+
+        // ---- Ganti Password ----
+        function handleChangePassword(event) {
+            event.preventDefault();
+            const oldPass = document.getElementById('old-password').value;
+            const newPass = document.getElementById('new-password').value;
+            const confirmPass = document.getElementById('confirm-password').value;
+            const storedPassword = localStorage.getItem(STORAGE_KEY_PASS);
+
+            if (oldPass.length === 0 || newPass.length === 0) { alert('Error: Semua kolom password harus diisi.'); return; }
+            if (newPass !== confirmPass) { alert('Error: Konfirmasi Password tidak sama dengan Password Baru.'); return; }
+            if (newPass.length < 6) { alert('Error: Password baru minimal 6 karakter.'); return; }
+            if (oldPass !== storedPassword) { alert('Error: Password Lama yang Anda masukkan salah.'); return; }
+
+            localStorage.setItem(STORAGE_KEY_PASS, newPass);
+            alert('Password Admin berhasil diubah.');
+            document.getElementById('old-password').value = '';
+            document.getElementById('new-password').value = '';
+            document.getElementById('confirm-password').value = '';
+            changePassForm.style.display = 'none';
+            changePassBtn.style.display = 'inline-block';
+        }
+
+        // ---- Logout dengan konfirmasi ----
+        function handleLogout() {
+            AuthUI.confirmLogout(function () {
+                AuthUI.doLogout();
+                window.location.reload();
+            });
+        }
+
+        function togglePasswordVisibility(targetId, iconElement) {
+            const targetInput = document.getElementById(targetId);
+            const show = targetInput.type === 'password';
+            targetInput.type = show ? 'text' : 'password';
+            iconElement.classList.toggle('fa-eye', !show);
+            iconElement.classList.toggle('fa-eye-slash', show);
+        }
+
+        // ---- Event Listeners ----
+        document.querySelectorAll('.toggle-password').forEach(icon => {
+            icon.addEventListener('click', function () {
+                togglePasswordVisibility(this.getAttribute('data-target'), this);
+            });
+        });
+
+        loginBtn.addEventListener('click', () => {
+            loginBtn.style.display = 'none';
+            loginFormContainer.style.display = 'block';
+            resetLoginFlow();
+            emailInput.focus();
+        });
+
+        emailForm.addEventListener('submit', handleEmailSubmit);
+        otpForm.addEventListener('submit', handleLogin);
+        resendBtn.addEventListener('click', () => sendOtp(otpState ? otpState.email : emailInput.value.trim().toLowerCase()));
+        changeEmailBtn.addEventListener('click', resetLoginFlow);
+        logoutBtn.addEventListener('click', handleLogout);
+        changePassBtn.addEventListener('click', () => {
+            changePassForm.style.display = 'block';
+            changePassBtn.style.display = 'none';
+        });
+        submitChangePassBtn.addEventListener('click', handleChangePassword);
+
+        checkAdminStatus();
+    </script>
+</body>
+</html>

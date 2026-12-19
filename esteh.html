@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Es Teh - Cahaya Komputer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Desain Visual Baru */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            background-color: #f0f4f8; 
+            color: #333;
+        }
+        .hero {
+            position: relative;
+            width: 100%;
+            min-height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #58c774; /* WARNA BARU: Hijau muda segar untuk Es Teh */
+        }
+        .hero img {
+            width: 100%;
+            min-height: 320px;
+            object-fit: cover;
+            opacity: 0.2; 
+            filter: grayscale(50%) blur(2px);
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top:0; left:0; right:0; bottom:0;
+            background: #58c774; /* WARNA BARU: Hijau muda segar */
+            opacity: 0.5; /* OPACITY BARU: Lebih transparan */
+            pointer-events: none;
+        }
+        .hero-text {
+            position: absolute;
+            z-index: 2;
+            color: white;
+            border: 4px solid white; 
+            padding: 25px 40px;
+            font-size: 1.6rem; 
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+        /* Style untuk tombol login/logout */
+        .login-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        #login-btn {
+            background: #1d4eff; /* Ganti warna login/logout */
+            color: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: 2px solid #1d4eff;
+            transition: background 0.2s, transform 0.2s;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        #login-btn:hover {
+            background: #183ec5;
+            border-color: #183ec5;
+            transform: translateY(-1px);
+        }
+        /* STYLE NAVIGASI UNTUK DESKTOP (DEFAULT) */
+        .navbox {
+            display: flex;
+            justify-content: center; 
+            gap: 10px;
+            margin: 28px auto 28px auto; 
+            max-width: 900px; 
+            padding: 0 20px;
+        }
+        .navbtn {
+            background: #ffffff; 
+            color: #1d4eff;
+            padding: 12px 25px; 
+            border-radius: 25px; 
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0 5px;
+            border: 2px solid #a8c1ff; 
+            transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 10px rgba(50,80,180,0.1);
+            display: inline-block;
+        }
+        .navbtn:hover, .navbtn.active {
+            background: #1d4eff;
+            color: white;
+            border-color: #1d4eff;
+            box-shadow: 0 6px 15px rgba(29, 78, 255, 0.4);
+        }
+        main {
+            padding: 20px 20px 40px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+        main h2 {
+            color: #28a745; /* Warna hijau untuk judul Es Teh */
+            margin-bottom: 15px;
+            border-bottom: 2px solid #a8c1ff;
+            padding-bottom: 10px;
+        }
+        .promotional-text-esteh {
+            font-style: italic;
+            color: #e11d48;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 10px;
+            background: #fff0f5;
+            border-left: 5px solid #e11d48;
+        }
+        .esteh-list {
+            padding: 20px;
+        }
+        .add-esteh {
+            padding: 10px;
+            margin: 20px 0;
+        }
+        .esteh-item {
+            margin-bottom: 15px;
+            list-style: none;
+            border: 1px solid #d6eaff;
+            border-radius: 8px;
+            padding: 15px;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            background: #ffffff;
+            text-align: left;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            flex-wrap: wrap; 
+        }
+        .esteh-img {
+            width: 60px; /* Ukuran gambar diperbesar */
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #e0e0e0;
+            border: 2px solid #a8c1ff;
+        }
+        .esteh-info { flex: 1; }
+        .esteh-title {
+            font-weight: 700;
+            color: #28a745; /* Warna hijau untuk nama teh */
+            margin-bottom: 4px;
+            font-size: 1.2em;
+        }
+        .esteh-price {
+            font-weight: bold;
+            color: #1d4eff; /* Warna biru untuk harga */
+            font-size: 1.1em;
+        }
+        .remove-esteh-btn {
+            margin-left: 10px;
+            cursor: pointer;
+            color: white;
+            background: #e11d48;
+            border: none;
+            border-radius: 6px;
+            padding: 5px 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            transition: background 0.2s;
+        }
+        .remove-esteh-btn:hover {
+            background: #c5163a;
+        }
+        /* Style Tambahan untuk Tombol WhatsApp */
+        .wa-btn {
+            display: inline-block;
+            background: #25d366;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+            margin-right: auto;
+            transition: background 0.2s, transform 0.2s;
+            box-shadow: 0 2px 5px rgba(37, 211, 102, 0.4);
+        }
+        .wa-btn i {
+            margin-right: 5px;
+        }
+        .wa-btn:hover {
+            background: #128c7e;
+            transform: translateY(-1px);
+        }
+        /* STYLE BARU: Tombol Like/Dislike dan Counter */
+        .feedback-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .feedback-btn {
+            background: none;
+            border: 1px solid #ccc;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+            display: flex;
+            align-items: center;
+            font-size: 0.9em;
+        }
+        .feedback-btn i {
+            margin-right: 5px;
+            font-size: 1.2em;
+        }
+        .like-btn { border-color: #28a745; color: #28a745; }
+        .like-btn:hover { background: #e6f5e8; }
+        .dislike-btn { border-color: #e11d48; color: #e11d48; }
+        .dislike-btn:hover { background: #fbe6e9; }
+        
+        /* Style untuk bagian kontak baru (latar belakang hitam) */
+        #kontak-kami {
+            background-color: #222; 
+            color: white;
+            padding: 40px 20px;
+            margin-top: 30px;
+        }
+        #kontak-kami h3, #kontak-kami p { margin: 5px 0; }
+        .social-media a {
+            color: white;
+            font-size: 30px;
+            margin: 0 15px;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .social-media a:hover { color: #6dbaff; }
+        #kontak-kami iframe {
+            width: 90%; 
+            max-width: 600px;
+            height: 300px;
+            border: 1px solid #444; 
+            margin-bottom: 20px;
+            margin-top: 15px;
+        }
+        #kontak-kami .copyright {
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid #444;
+        }
+        footer {
+            margin-top: 20px;
+        }
+        iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+        }
+        /* STYLE NAVIGASI UNTUK HANDPHONE (MOBILE) */
+        @media (max-width: 670px) {
+            .hero-text { font-size: 1.2rem; padding: 15px 20px;}
+            .hero img { min-height: 180px; }
+            .hero { min-height: 180px; }
+            .navbox { 
+                justify-content: center; 
+                flex-wrap: wrap; 
+                gap: 7px;
+                padding: 0 10px;
+                margin: 15px auto;
+            }
+            .navbtn {
+                font-size: 0.85rem; 
+                padding: 8px 12px; 
+                flex-grow: 1; 
+                text-align: center;
+                margin: 0 2px;
+                border-radius: 18px;
+            }
+            .login-container {
+                position: static;
+                margin-bottom: 10px;
+            }
+            #login-btn {
+                font-size: 0.9rem;
+                display: block;
+                width: 90%;
+                margin: 0 auto;
+                max-width: 300px;
+            }
+            main {
+                border-radius: 0;
+            }
+            .esteh-item {
+                 gap: 10px;
+            }
+            .feedback-section {
+                gap: 10px;
+                margin-top: 15px;
+                width: 100%; /* Agar tombol tidak terlalu lebar */
+                justify-content: center;
+            }
+            .feedback-btn {
+                flex-grow: 1;
+                justify-content: center;
+            }
+        }
+        /* Sembunyikan elemen tertentu */
+        .hidden {
+            display: none;
+        }
+        </style>
+</head>
+<body>
+    <div class="login-container">
+        <a href='keamanan.html' id='login-btn' style='background:#555; border-color:#555;'>Login</a>
+    </div>
+    <section class="hero">
+        <img src="Esteh.png" alt="Es Teh Banner" />
+        <div class="hero-text">ES TEH CAHAYA KOMPUTER</div>
+    </section>
+
+<header>
+    <nav class="navbox">
+        <a class='navbtn' href='index.html'>Beranda</a>
+        <a class='navbtn' href='produk_dan_perbaikan.html'>Produk & Perbaikan</a>
+        <a class='navbtn active' href='esteh.html'>Minuman</a>
+    </nav>
+</header>
+
+<main>
+    <div class="esteh-list">
+        <h2>Rasa Es Teh yang Tersedia</h2>
+        <p class="promotional-text-esteh">
+            Dingin, Segar, dan Murah Meriah! Sempurna untuk menemani Anda saat mencari atau memperbaiki laptop. Cobalah sensasi kesegarannya sekarang!
+        </p>
+        <p style="margin-top:-10px; font-style:italic; color:#666;">*Untuk pemesanan, silakan datang langsung ke toko atau hubungi kami via WhatsApp.</p>
+        <ul id="esteh-items">
+            </ul>
+
+        <div class="add-esteh">
+            <h3>Tambahkan Rasa Es Teh</h3>
+            <p style="font-size:0.9em; color:#e11d48; font-weight:bold;">*Fitur ini hanya untuk demo dan akan terlihat oleh semua user. Silakan gunakan akses Admin di halaman Keamanan & Login untuk menambahkan/menghapus produk.</p>
+            <form id="add-esteh-form">
+                <input type="file" id="esteh-img" accept="image/*" style="margin-bottom:7px;" required>
+                <br>
+                <input type="text" id="esteh-name" placeholder="Nama Rasa" required>
+                <input type="text" id="esteh-price" placeholder="Harga" required>
+                <button type="submit">Tambah Rasa</button>
+            </form>
+        </div>
+        <script>
+            function getEsTeh() {
+                const data = localStorage.getItem('esteh');
+                return data ? JSON.parse(data) : [];
+            }
+            function saveEsTeh(data) {
+                localStorage.setItem('esteh', JSON.stringify(data));
+            }
+            
+            // FUNGSI BARU: Update Like/Dislike
+            function updateFeedback(index, type) {
+                const items = getEsTeh();
+                if (index >= 0 && index < items.length) {
+                    if (type === 'like') {
+                        items[index].likes = (items[index].likes || 0) + 1;
+                    } else if (type === 'dislike') {
+                        items[index].dislikes = (items[index].dislikes || 0) + 1;
+                    }
+                    saveEsTeh(items);
+                    renderEsTeh();
+                }
+            }
+
+            function renderEsTeh() {
+                const isAdminLoggedIn = sessionStorage.getItem('adminAccess') === 'true'; // Cek status admin
+                const esteh = getEsTeh();
+                const ul = document.getElementById('esteh-items');
+                ul.innerHTML = '';
+                if (esteh.length === 0) {
+                    // Ubah pesan untuk user biasa
+                    ul.innerHTML = '<li class="esteh-item">Belum ada rasa es teh yang tersedia.</li>';
+                } else {
+                    esteh.forEach(function(item, idx) {
+                        const waMessage = encodeURIComponent(`Halo, saya mau pesan Es Teh rasa ${item.nama} (Rp ${item.harga}).`);
+                        const waLink = `https://wa.me/6281370795925?text=${waMessage}`;
+
+                        const li = document.createElement('li');
+                        li.className = 'esteh-item';
+                        li.innerHTML = `
+                            ${item.gambar ? `<img class="esteh-img" src="${item.gambar}" alt="Foto Esteh">` : ''}
+                            <div class="esteh-info">
+                                <div class="esteh-title">${item.nama}</div>
+                                <div class="esteh-price">Rp ${item.harga}</div>
+                                <a href="${waLink}" target="_blank" class="wa-btn"><i class="fab fa-whatsapp"></i> Pesan via WA</a>
+                                
+                                <div class="feedback-section">
+                                    <button class="feedback-btn like-btn" data-index="${idx}" data-type="like">
+                                        <i class="fas fa-thumbs-up"></i> ${item.likes || 0}
+                                    </button>
+                                    <button class="feedback-btn dislike-btn" data-index="${idx}" data-type="dislike">
+                                        <i class="fas fa-thumbs-down"></i> ${item.dislikes || 0}
+                                    </button>
+                                </div>
+                                </div>
+                            ${isAdminLoggedIn ? `<button class="remove-esteh-btn" data-index="${idx}">Hapus</button>` : ''} `;
+                        ul.appendChild(li);
+                    });
+                }
+                document.querySelectorAll('.remove-esteh-btn').forEach(function(btn) {
+                    btn.onclick = function() {
+                        const i = Number(btn.getAttribute('data-index'));
+                        const arr = getEsTeh();
+                        arr.splice(i,1);
+                        saveEsTeh(arr);
+                        renderEsTeh();
+                    }
+                });
+                
+                // Event Listener untuk Tombol Like/Dislike (BAGIAN BARU)
+                document.querySelectorAll('.feedback-btn').forEach(function(btn) {
+                    btn.onclick = function() {
+                        const i = Number(btn.getAttribute('data-index'));
+                        const type = btn.getAttribute('data-type');
+                        updateFeedback(i, type);
+                    }
+                });
+                
+                // Tampilkan/sembunyikan form tambah es teh berdasarkan status admin
+                const addEstehForm = document.querySelector('.add-esteh');
+                if (isAdminLoggedIn) {
+                    addEstehForm.classList.remove('hidden');
+                } else {
+                    addEstehForm.classList.add('hidden');
+                }
+            }
+            document.getElementById('add-esteh-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const nama = document.getElementById('esteh-name').value.trim();
+                const harga = document.getElementById('esteh-price').value.trim();
+                const imgInput = document.getElementById('esteh-img');
+                if(imgInput.files && imgInput.files[0]){
+                  const reader = new FileReader();
+                  reader.onload = function(event){
+                    const gambar = event.target.result;
+                    pushEsTeh({nama, harga, gambar, likes: 0, dislikes: 0}); // Inisialisasi likes/dislikes
+                  }
+                  reader.readAsDataURL(imgInput.files[0]);
+                }else{
+                  pushEsTeh({nama, harga, gambar:"", likes: 0, dislikes: 0}); // Inisialisasi likes/dislikes
+                }
+            });
+
+            function pushEsTeh(barang){
+                const items = getEsTeh();
+                items.push(barang);
+                saveEsTeh(items);
+                renderEsTeh();
+                document.getElementById('add-esteh-form').reset();
+            }
+
+            renderEsTeh();
+        </script>
+    </div>
+</main>
+<section id="kontak-kami">
+    <h3>Kontak Kami</h3>
+    <p>Nama Toko: Cahaya Komputer</p>
+    <p>Nomor Pemilik: 081370795925</p>
+    <p>Alamat: Jl. Binakrida UNRI, Simpang Baru, Kec. Tampan, Kota Pekanbaru, Riau 28292</p>
+
+    <div class="social-media" style="margin-top: 20px;">
+        <a href="https://wa.me/6281370795925" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/cahayakomputerpekanbaru?igsh=MWt6bTBland4aWhuMg==" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/share/17iC6K633s/" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+    </div>
+    
+    <h2 style="margin-top: 40px;">Lokasi Toko Kami</h2>
+    <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15957.513560742197!2d101.3789512!3d0.5090123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31d5ac919d71c1b1%3A0xf695786d7730e150!2sJl.%20Binakrida%2C%20Simpang%20Baru%2C%20Kec.%20Tampan%2C%20Kota%20Pekanbaru%2C%20Riau!5e0!3m2!1sid!2sid!4v1700678229411!5m2!1sid!2sid"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        
+    <div class="copyright">
+        <p>© 2025 Cahaya Komputer. Semua hak dilindungi.</p>
+    </div>
+</section>
+
+<script src="auth.js"></script>
+</body>
+</html>

@@ -1,385 +1,78 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jual Beli & Servis Laptop Second Pekanbaru | Cahaya Komputer</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        /* Desain Visual Baru */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Font lebih modern */
-            margin: 0;
-            padding: 0;
-            text-align: center;
-            background-color: #f0f4f8; /* Latar belakang body lebih cerah */
-            color: #333;
-        }
-        .hero {
-            position: relative;
-            width: 100%;
-            min-height: 320px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            background: #5b8fff; /* WARNA BARU: Biru muda */
-        }
-        .hero img {
-            width: 100%;
-            min-height: 320px;
-            object-fit: cover;
-            opacity: 0.2; /* Opacity lebih rendah */
-            filter: grayscale(50%) blur(2px); /* Efek blur/grayscale lebih kuat */
-        }
-        .hero::after {
-            content: '';
-            position: absolute;
-            top:0; left:0; right:0; bottom:0;
-            background: #5b8fff; /* WARNA BARU: Biru muda */
-            opacity: 0.5; /* OPACITY BARU: Lebih transparan */
-            pointer-events: none;
-        }
-        .hero-text {
-            position: absolute;
-            z-index: 2;
-            color: white;
-            border: 4px solid white; /* Border lebih tebal */
-            padding: 25px 40px;
-            font-size: 1.6rem; /* Ukuran font lebih besar */
-            font-weight: 800;
-            letter-spacing: 2px;
-            background: rgba(0,0,0,0.1);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* Shadow lebih menonjol */
-            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
-        }
-        /* Style untuk tombol login/logout */
-        .login-container {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            z-index: 100;
-        }
-        #login-btn {
-            background: #28a745;
-            color: white;
-            padding: 8px 18px;
-            border-radius: 20px; /* Radius tombol lebih melingkar */
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 600;
-            border: 2px solid #28a745;
-            transition: background 0.2s, transform 0.2s;
-            cursor: pointer;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        #login-btn:hover {
-            background: #218838;
-            border-color: #218838;
-            transform: translateY(-1px);
-        }
-        /* STYLE NAVIGASI UNTUK DESKTOP (DEFAULT) */
-        .navbox {
-            display: flex;
-            justify-content: center; 
-            gap: 10px; /* Jarak antar tombol sedikit dikurangi */
-            margin: 28px auto 28px auto; /* Margin diubah */
-            max-width: 900px; 
-            padding: 0 20px;
-        }
-        .navbtn {
-            background: #ffffff; /* Latar belakang putih */
-            color: #1d4eff;
-            padding: 12px 25px; /* Padding lebih besar */
-            border-radius: 25px; /* Tombol lebih melingkar */
-            text-decoration: none;
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin: 0 5px;
-            border: 2px solid #a8c1ff; /* Border lebih soft */
-            transition: background 0.3s, color 0.3s, box-shadow 0.3s;
-            box-shadow: 0 4px 10px rgba(50,80,180,0.1);
-            display: inline-block;
-        }
-        .navbtn:hover, .navbtn.active {
-            background: #1d4eff;
-            color: white;
-            border-color: #1d4eff;
-            box-shadow: 0 6px 15px rgba(29, 78, 255, 0.4);
-        }
-        main {
-            padding: 20px 20px 40px 20px;
-            max-width: 900px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.05);
-        }
-        main h2 {
-            color: #1d4eff;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #a8c1ff;
-            padding-bottom: 10px;
-        }
-        main p {
-            line-height: 1.8;
-            font-size: 1.05rem;
-            color: #555;
-            margin-bottom: 20px;
-        }
-        .promotional-text { /* Style untuk kalimat promosi baru */
-            font-style: italic;
-            color: #e11d48;
-            font-weight: bold;
-            margin: 25px 0;
-            padding: 10px;
-            background: #fff0f5;
-            border-left: 5px solid #e11d48;
-        }
-        
-        /* --- STYLE PRODUK UNTUK INDEX.HTML --- */
-        .product-item {
-            margin-bottom: 15px;
-            list-style: none;
-            border: 1px solid #d6eaff;
-            border-radius: 8px;
-            padding: 15px;
-            max-width: 450px;
-            margin-left: auto;
-            margin-right: auto;
-            background: #ffffff;
-            text-align: left;
-            display: flex;
-            align-items: flex-start;
-            gap: 20px;
-            position: relative;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-            flex-wrap: wrap;
-        }
-        .product-img {
-            width: 70px;
-            height: 64px;
-            object-fit: cover;
-            border-radius: 8px;
-            background: #e0e0e0;
-            border: 2px solid #a8c1ff;
-        }
-        .product-info {
-            flex: 1;
-        }
-        .product-title {
-            font-weight: 700;
-            color: #1d4eff;
-            margin-bottom: 4px;
-            font-size: 1.2em;
-        }
-        .product-desc {
-            font-style: normal;
-            color: #555;
-            margin-bottom: 2px;
-            font-size: 1em;
-        }
-        .product-price {
-            font-weight: bold;
-            color: #28a745;
-            margin-bottom: 4px;
-            font-size: 1.1em;
-        }
-        .wa-btn {
-            display: inline-block;
-            background: #25d366;
-            color: white;
-            padding: 8px 15px;
-            border-radius: 20px;
-            text-decoration: none;
-            font-weight: 600;
-            margin-top: 10px;
-            margin-right: auto;
-            transition: background 0.2s, transform 0.2s;
-            box-shadow: 0 2px 5px rgba(37, 211, 102, 0.4);
-        }
-        .wa-btn i {
-            margin-right: 5px;
-        }
-        .wa-btn:hover {
-            background: #128c7e;
-            transform: translateY(-1px);
-        }
-        /* --- AKHIR STYLE PRODUK --- */
-
-
-        /* Style untuk bagian kontak baru (latar belakang hitam) */
-        #kontak-kami {
-            background-color: #222; 
-            color: white;
-            padding: 40px 20px;
-            margin-top: 30px;
-        }
-        #kontak-kami h3, #kontak-kami p { margin: 5px 0; }
-        .social-media a {
-            color: white;
-            font-size: 30px;
-            margin: 0 15px;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        .social-media a:hover { color: #6dbaff; }
-        #kontak-kami iframe {
-            width: 90%; 
-            max-width: 600px;
-            height: 300px;
-            border: 1px solid #444; 
-            margin-bottom: 20px;
-            margin-top: 15px;
-        }
-        #kontak-kami .copyright {
-            padding-top: 20px;
-            margin-top: 20px;
-            border-top: 1px solid #444;
-        }
-        /* STYLE NAVIGASI UNTUK HANDPHONE (MOBILE) */
-        @media (max-width: 670px) {
-            .hero-text { font-size: 1.2rem; padding: 15px 20px;}
-            .hero img { min-height: 180px; }
-            .hero { min-height: 180px; }
-            .navbox { 
-                justify-content: center; 
-                flex-wrap: wrap; 
-                gap: 7px;
-                padding: 0 10px;
-                margin: 15px auto;
-            }
-            .navbtn {
-                font-size: 0.85rem; 
-                padding: 8px 12px; 
-                flex-grow: 1; 
-                text-align: center;
-                margin: 0 2px;
-                border-radius: 18px;
-            }
-            .login-container {
-                position: static;
-                margin-bottom: 10px;
-            }
-            #login-btn {
-                font-size: 0.9rem;
-                display: block;
-                width: 90%;
-                margin: 0 auto;
-                max-width: 300px;
-            }
-            main {
-                border-radius: 0;
-            }
-            /* Tambahkan sedikit ruang untuk bagian produk di mobile */
-            .product-item { max-width: 100%; border-radius: 0;}
-        }
-        /* Sembunyikan elemen tertentu */
-        .hidden {
-            display: none;
-        }
-</style>
-</head>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jual Beli & Servis Laptop Second Pekanbaru | Cahaya Komputer</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"><link rel="stylesheet" href="style.css"></head>
 <body>
-    <div class="login-container">
-        <a href='keamanan.html' id='login-btn' style='background:#555; border-color:#555;'>Login</a>
+<div id="site-nav" data-active="home"></div>
+
+<section class="hero">
+  <div class="dots"></div><div class="blob" style="width:220px;height:220px;left:-60px;top:40px"></div><div class="blob" style="width:140px;height:140px;right:8%;bottom:90px;animation-delay:-3s"></div>
+  <div class="hero-in">
+    <div>
+      <span class="chip"><i class="fas fa-location-dot"></i> Dekat UNRI, Pekanbaru</span>
+      <h1>CAHAYA KOMPUTER<br><span>Laptop Second Terbaik</span></h1>
+      <p>Jual beli dan servis laptop dengan harga ramah di kantong mahasiswa. Laptop teruji, teknisi berpengalaman, dan kami siap membeli laptop second Anda.</p>
+      <div class="hero-btns">
+        <a class="btn btn-white" href="produk_dan_perbaikan.html"><i class="fas fa-laptop"></i> Lihat Produk</a>
+        <a class="btn btn-line" href="https://wa.me/6281370795925" target="_blank"><i class="fab fa-whatsapp"></i> Chat WhatsApp</a>
+      </div>
     </div>
-    <section class="hero">
-        <img src="Index.png" alt="Toko Jual Beli dan Servis Laptop Second Terbaik di Pekanbaru" />
-        <div class="hero-text">CAHAYA KOMPUTER PEKANBARU</div>
-    </section>
-
-<header>
-    <nav class="navbox">
-        <a class='navbtn active' href='index.html'>Beranda</a>
-        <a class='navbtn' href='produk_dan_perbaikan.html'>Produk & Perbaikan</a>
-        <a class='navbtn' href='esteh.html'>Minuman</a>
-    </nav>
-</header>
-
-<main>
-    <h2>Selamat Datang di Cahaya Komputer!</h2>
-    <p>Kami adalah solusi tepat untuk kebutuhan komputasi Anda di Pekanbaru! Kami menyediakan layanan **jual beli dan servis laptop**.</p>
-    <p class="promotional-text">
-        Cari laptop berkualitas dengan harga ramah di kantong mahasiswa? Kami menyediakan berbagai pilihan **Laptop Second Terbaik** yang sudah teruji, dan kami juga **siap membeli laptop second** Anda dengan harga yang cocok!
-    </p>
-    <p>Untuk informasi lebih lanjut mengenai stok, harga, atau layanan perbaikan, silakan kunjungi halaman **Produk & Perbaikan** kami.</p>
-
-    <hr style="margin: 40px auto; border: 1px dashed #a8c1ff; max-width: 600px;">
-    
-    <h2>✨ Produk Terbaru Kami!</h2>
-    <p style="font-style:italic; color:#e11d48; font-weight:bold;">Jangan sampai kehabisan! Berikut adalah 5 produk terbaru yang tersedia di Cahaya Komputer.</p>
-    <ul id="new-product-items" style="padding: 0; margin-top: 25px;">
-        </ul>
-    <p style="text-align:center; margin-top:25px;"><a class='navbtn' href='produk_dan_perbaikan.html' style='background: #e11d48; color: white; border-color: #e11d48;'>Lihat Semua Produk</a></p>
-
-    <script>
-        function getProduk() {
-            const data = localStorage.getItem('produk');
-            return data ? JSON.parse(data) : [];
-        }
-
-        function renderNewProduk() {
-            const produk = getProduk();
-            // Ambil 5 produk terbaru (reverse untuk terbaru dulu, lalu slice 5)
-            const latestProduk = produk.slice().reverse().slice(0, 5); 
-            const ul = document.getElementById('new-product-items');
-            ul.innerHTML = '';
-
-            if (latestProduk.length === 0) {
-                ul.innerHTML = '<li class="product-item" style="text-align:center; display:block;">Saat ini belum ada produk yang tersedia.</li>';
-                return;
-            }
-
-            latestProduk.forEach(function(p) {
-                const li = document.createElement('li');
-                li.className = 'product-item';
-                // Encoding untuk pesan WhatsApp (Link WA Anda adalah 081370795925)
-                const waMessage = encodeURIComponent(`Halo, saya tertarik dengan produk ${p.nama} (Rp ${p.harga}) yang ada di website. Apakah stoknya tersedia?`);
-                const waLink = `https://wa.me/6281370795925?text=${waMessage}`;
-
-                li.innerHTML = `
-                    ${p.gambar ? `<img class="product-img" src="${p.gambar}" alt="Foto Laptop">` : ''}
-                    <div class="product-info">
-                        <div class="product-title">${p.nama}</div>
-                        <div class="product-desc">${p.deskripsi}</div>
-                        <div class="product-price">Rp ${p.harga}</div>
-                        <a href="${waLink}" target="_blank" class="wa-btn"><i class="fab fa-whatsapp"></i> Pesan via WA</a>
-                    </div>
-                `;
-                ul.appendChild(li);
-            });
-        }
-
-        // Jadikan fungsi ini global agar bisa dipanggil dari produk_dan_perbaikan.html (optional, tapi berguna)
-        window.renderNewProduk = renderNewProduk;
-
-        // Jalankan saat halaman dimuat
-        renderNewProduk();
-    </script>
-</main>
-
-<section id="kontak-kami">
-    <h2>Kontak Kami</h2>
-    <p>Nama Toko: Cahaya Komputer</p>
-    <p>Nomor Pemilik: 081370795925</p>
-    <p>Alamat: Jl. Binakrida UNRI, Simpang Baru, Kec. Tampan, Kota Pekanbaru, Riau 28292</p>
-
-    <div class="social-media" style="margin-top: 20px;">
-        <a href="https://wa.me/6281370795925" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-        <a href="https://www.instagram.com/cahayakomputerpekanbaru?igsh=MWt6bTBland4aWhuMg==" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="https://www.facebook.com/share/17iC6K633s/" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+    <div class="hero-art">
+      <div class="art a1" data-art="laptop:1"></div><div class="art a2" data-art="laptop:2"></div>
+      <div class="art a3" data-art="laptop:3"></div><div class="art a4" data-art="laptop:5"></div>
     </div>
-    
-   <h2 style="margin-top: 40px;">Lokasi Toko Kami</h2> <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15958.826723228965!2d101.38575994999999!3d0.4735237!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31d5ac74cc667e41%3A0x86735e5d1645398d!2sUniversitas%20Riau%20(UNRI)%20Kampus%20Bina%20Widya!5e0!3m2!1sid!2sid!4v1700685600000!5m2!1sid!2sid"
-        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        
-    <div class="copyright">
-        <p>© 2025 Cahaya Komputer. Semua hak dilindungi.</p>
-    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40c240 60 480 60 720 20s480-50 720 0v20H0z" fill="#f4f7ff"/></svg>
 </section>
 
+<section class="wrap">
+  <div class="sec-title"><h2>Pilihan Laptop Kami</h2><p>Dari laptop kuliah sampai gaming, tersedia berbagai tipe laptop second yang sudah teruji. Tanyakan stok terbaru lewat WhatsApp.</p></div>
+  <div class="grid" id="gallery"></div>
+</section>
+
+<section class="band"><div class="wrap">
+  <div class="sec-title"><h2>Layanan Kami</h2></div>
+  <div class="grid">
+    <div class="card"><div class="tile"><i class="fas fa-screwdriver-wrench"></i></div><h3>Servis Laptop</h3><p>Segala jenis kerusakan ditangani teknisi berpengalaman.</p></div>
+    <div class="card"><div class="tile c2"><i class="fas fa-cart-shopping"></i></div><h3>Jual Laptop Second</h3><p>Laptop teruji dengan harga terjangkau.</p></div>
+    <div class="card"><div class="tile c3"><i class="fas fa-hand-holding-dollar"></i></div><h3>Beli Laptop Anda</h3><p>Kami siap membeli laptop second Anda dengan harga cocok.</p></div>
+    <div class="card"><div class="tile c4"><i class="fas fa-memory"></i></div><h3>Upgrade &amp; Install</h3><p>Tambah RAM, ganti SSD, dan install ulang sistem.</p></div>
+  </div>
+</div></section>
+
+<section class="promo-sec"><div class="wrap">
+  <div class="sec-title"><h2><i class="fas fa-fire" style="color:#ff2d55"></i> Promo &amp; Diskon Laptop</h2><p>Laptop dengan harga spesial. Stok terbatas, buruan tanya sebelum kehabisan!</p></div>
+  <ul class="plist" id="promo-items"></ul>
+  <p style="text-align:center;margin-top:30px"><a class="btn btn-main" href="produk_dan_perbaikan.html">Lihat Katalog Laptop <i class="fas fa-arrow-right"></i></a></p>
+</div></section>
+
+<section id="kontak-kami"></section>
+
+<script src="art.js"></script>
+<script>
+  // Galeri laptop (gambar dari kode)
+  document.getElementById('gallery').innerHTML = Art.LAPTOPS.map(function(l,i){
+    var wa = encodeURIComponent('Halo, saya cari laptop tipe '+l.name+'. Apakah ada stoknya?');
+    return '<div class="card"><span class="tag">'+l.name+'</span><div class="art" data-art="laptop:'+i+'"></div><h3>Laptop '+l.name+'</h3><p>'+l.d+'</p><a class="wa-btn" target="_blank" href="https://wa.me/6281370795925?text='+wa+'"><i class="fab fa-whatsapp"></i> Tanya Stok</a></div>';
+  }).join('');
+  Art.fill();
+
+  function num(s){return parseInt(String(s||'').replace(/\D/g,''),10)||0;}
+  function disc(p){var a=num(p.hargaAsli),b=num(p.harga);return(a>b&&b>0)?Math.round((a-b)/a*100):0;}
+  function getProduk(){var d=localStorage.getItem('produk');return d?JSON.parse(d):[];}
+  function renderPromo(){
+    var ul=document.getElementById('promo-items');
+    var list=getProduk().map(function(p,i){p._i=i;return p;}).filter(function(p){return disc(p)>0;}).reverse().slice(0,6);
+    if(!list.length){
+      ul.innerHTML='<li class="promo-empty" style="list-style:none;grid-column:1/-1"><div class="tile"><i class="fas fa-tags"></i></div><h3>Promo segera hadir</h3><p>Saat ini belum ada laptop promo. Pantau terus halaman ini, atau tanyakan promo terbaru langsung ke kami.</p><a class="wa-btn" target="_blank" href="https://wa.me/6281370795925?text='+encodeURIComponent('Halo, apakah ada promo laptop saat ini?')+'"><i class="fab fa-whatsapp"></i> Tanya Promo</a></li>';
+      return;
+    }
+    ul.innerHTML=list.map(function(p){
+      var wa=encodeURIComponent('Halo, saya tertarik dengan laptop PROMO '+p.nama+' (Rp '+p.harga+', diskon '+disc(p)+'%). Apakah masih tersedia?');
+      var img=p.gambar?'<img src="'+p.gambar+'" alt="Foto '+p.nama+'">':Art.laptop(p._i);
+      return '<li class="pcard"><span class="ribbon">-'+disc(p)+'%</span><div class="pimg">'+img+'</div><div class="pbody"><h4>'+p.nama+'</h4><p>'+p.deskripsi+'</p><div class="price">Rp '+p.harga+' <s class="old-price">Rp '+p.hargaAsli+'</s></div><a class="wa-btn" target="_blank" href="https://wa.me/6281370795925?text='+wa+'"><i class="fab fa-whatsapp"></i> Ambil Promo</a></div></li>';
+    }).join('');
+  }
+  window.renderPromo=renderPromo; renderPromo();
+</script>
 <script src="auth.js"></script>
-</body>
-</html>
+</body></html>

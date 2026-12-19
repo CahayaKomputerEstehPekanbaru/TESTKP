@@ -1,684 +1,136 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Produk & Perbaikan - CAHAYA KOMPUTER</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        /* Desain Visual Baru */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            text-align: center;
-            background-color: #f0f4f8; 
-            color: #333;
-        }
-        .hero {
-            position: relative;
-            width: 100%;
-            min-height: 320px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            background: #5b8fff; /* WARNA BARU: Biru muda */
-        }
-        .hero img {
-            width: 100%;
-            min-height: 320px;
-            object-fit: cover;
-            opacity: 0.2; 
-            filter: grayscale(50%) blur(2px);
-        }
-        .hero::after {
-            content: '';
-            position: absolute;
-            top:0; left:0; right:0; bottom:0;
-            background: #5b8fff; /* WARNA BARU: Biru muda */
-            opacity: 0.5; /* OPACITY BARU: Lebih transparan */
-            pointer-events: none;
-        }
-        .hero-text {
-            position: absolute;
-            z-index: 2;
-            color: white;
-            border: 4px solid white; 
-            padding: 25px 40px;
-            font-size: 1.6rem; 
-            font-weight: 800;
-            letter-spacing: 2px;
-            background: rgba(0,0,0,0.1);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
-            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
-        }
-        /* Style untuk tombol login/logout */
-        .login-container {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            z-index: 100;
-        }
-        #login-btn {
-            background: #28a745;
-            color: white;
-            padding: 8px 18px;
-            border-radius: 20px;
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 600;
-            border: 2px solid #28a745;
-            transition: background 0.2s, transform 0.2s;
-            cursor: pointer;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        #login-btn:hover {
-            background: #218838;
-            border-color: #218838;
-            transform: translateY(-1px);
-        }
-        /* STYLE NAVIGASI UNTUK DESKTOP (DEFAULT) */
-        .navbox {
-            display: flex;
-            justify-content: center; 
-            gap: 10px; 
-            margin: 28px auto 28px auto; 
-            max-width: 900px; 
-            padding: 0 20px;
-        }
-        .navbtn {
-            background: #ffffff; 
-            color: #1d4eff;
-            padding: 12px 25px; 
-            border-radius: 25px; 
-            text-decoration: none;
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin: 0 5px;
-            border: 2px solid #a8c1ff; 
-            transition: background 0.3s, color 0.3s, box-shadow 0.3s;
-            box-shadow: 0 4px 10px rgba(50,80,180,0.1);
-            display: inline-block;
-        }
-        .navbtn:hover, .navbtn.active {
-            background: #1d4eff;
-            color: white;
-            border-color: #1d4eff;
-            box-shadow: 0 6px 15px rgba(29, 78, 255, 0.4);
-        }
-        main {
-            padding: 20px 20px 40px 20px;
-            max-width: 900px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.05);
-        }
-        main h1 {
-             color: #1d4eff;
-             margin-top: 20px;
-             margin-bottom: 30px;
-        }
-        main h2 {
-            color: #1d4eff;
-            margin-top: 30px;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #a8c1ff;
-            padding-bottom: 10px;
-        }
-        .promotional-text-produk {
-            font-style: italic;
-            color: #e11d48;
-            font-weight: bold;
-            margin: 20px 0;
-            padding: 10px;
-            background: #fff0f5;
-            border-left: 5px solid #e11d48;
-            max-width: 800px;
-            margin: 20px auto;
-        }
-        .promotional-text-service {
-            font-style: italic;
-            color: #28a745;
-            font-weight: bold;
-            margin: 20px 0;
-            padding: 10px;
-            background: #f0fff0;
-            border-left: 5px solid #28a745;
-            max-width: 800px;
-            margin: 20px auto;
-        }
-        .product-list {
-            padding: 20px;
-        }
-        .add-product {
-            padding: 10px;
-            margin: 20px 0;
-        }
-        .product-item {
-            margin-bottom: 15px; /* Jarak antar item lebih besar */
-            list-style: none;
-            border: 1px solid #d6eaff;
-            border-radius: 8px; /* Radius lebih melingkar */
-            padding: 15px;
-            max-width: 450px; /* Lebar lebih besar */
-            margin-left: auto;
-            margin-right: auto;
-            background: #ffffff;
-            text-align: left;
-            display: flex;
-            align-items: flex-start;
-            gap: 20px;
-            position: relative;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* Tambah shadow */
-            flex-wrap: wrap; 
-        }
-        .product-img {
-            width: 70px;
-            height: 64px;
-            object-fit: cover;
-            border-radius: 8px;
-            background: #e0e0e0;
-            border: 2px solid #a8c1ff;
-        }
-        .product-info {
-            flex: 1;
-        }
-        .product-title {
-            font-weight: 700;
-            color: #1d4eff;
-            margin-bottom: 4px;
-            font-size: 1.2em;
-        }
-        .product-desc {
-            font-style: normal; /* Hilangkan italic */
-            color: #555;
-            margin-bottom: 2px;
-            font-size: 1em;
-        }
-        .product-price {
-            font-weight: bold;
-            color: #28a745;
-            margin-bottom: 4px;
-            font-size: 1.1em;
-        }
-        .remove-product-btn {
-            margin-left: 10px;
-            cursor: pointer;
-            color: white;
-            background: #e11d48;
-            border: none;
-            border-radius: 6px;
-            padding: 5px 12px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            transition: background 0.2s;
-        }
-        .remove-product-btn:hover {
-            background: #c5163a;
-        }
-        /* Style Tambahan untuk Tombol WhatsApp */
-        .wa-btn {
-            display: inline-block;
-            background: #25d366;
-            color: white;
-            padding: 8px 15px;
-            border-radius: 20px;
-            text-decoration: none;
-            font-weight: 600;
-            margin-top: 10px;
-            margin-right: auto;
-            transition: background 0.2s, transform 0.2s;
-            box-shadow: 0 2px 5px rgba(37, 211, 102, 0.4);
-        }
-        .wa-btn i {
-            margin-right: 5px;
-        }
-        .wa-btn:hover {
-            background: #128c7e;
-            transform: translateY(-1px);
-        }
-        
-        .service-form, .balasan-form {
-            background: #f0f8ff; /* Latar belakang form lebih lembut */
-            border: 2px solid #a8c1ff;
-            border-radius: 10px;
-            max-width: 450px;
-            margin: 25px auto 15px auto;
-            padding: 20px;
-            text-align: left;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-        }
-        .service-form h3, .balasan-form h3 {
-            margin-top: 0;
-            color: #1d4eff;
-            border-bottom: 1px dashed #a8c1ff;
-            padding-bottom: 10px;
-        }
-        .service-label {
-            font-weight: 600;
-            display: block;
-            margin-bottom: 5px;
-            color: #333;
-        }
-        .service-form input[type="text"], .service-form textarea, .balasan-form textarea {
-            width: 98%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            box-sizing: border-box; 
-            font-size: 1em;
-        }
-        .service-form button, .balasan-form button {
-            background: #1d4eff;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: background 0.2s;
-        }
-        .service-form button:hover, .balasan-form button:hover {
-            background: #183ec5;
-        }
-        .service-list {
-            padding: 0;
-            margin: 15px auto 0 auto;
-            max-width: 500px;
-        }
-        .service-item {
-            background: #ffffff;
-            border: 1px solid #a8c1ff;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            text-align: left;
-            position: relative;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-        .service-komentar { color: #181b7a; font-weight: bold; font-size: 1.05em;}
-        .balasan { color: #0b6cc8; font-size: 0.98em; font-weight: bold; margin-top: 5px; display: block;}
-        .remove-service-btn {
-            margin-left: 4px;
-            color: white;
-            background: #e11d48;
-            border: none;
-            border-radius: 4px;
-            padding: 5px 10px;
-            cursor: pointer;
-            position: absolute;
-            top: 10px;
-            right: 10px;
-        }
-        .balasan-form {
-             padding: 10px;
-             margin: 10px 0 0 0;
-             background: #e7f0ff;
-             border: 1px solid #a8c1ff;
-        }
-        .balasan-form h3 { border: none; }
-        .balasan-list {
-            padding-left: 0;
-            margin: 10px 0 0 0;
-            border-top: 1px dotted #ccc;
-            padding-top: 10px;
-        }
-        .balasan-item {
-            margin-bottom: 5px;
-            padding: 5px 0;
-        }
-        /* Style untuk bagian kontak baru (latar belakang hitam) */
-        #kontak-kami {
-            background-color: #222; 
-            color: white;
-            padding: 40px 20px;
-            margin-top: 30px;
-        }
-        #kontak-kami h3, #kontak-kami p { margin: 5px 0; }
-        .social-media a {
-            color: white;
-            font-size: 30px;
-            margin: 0 15px;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        .social-media a:hover { color: #6dbaff; }
-        #kontak-kami iframe {
-            width: 90%; 
-            max-width: 600px;
-            height: 300px;
-            border: 1px solid #444; 
-            margin-bottom: 20px;
-            margin-top: 15px;
-        }
-        #kontak-kami .copyright {
-            padding-top: 20px;
-            margin-top: 20px;
-            border-top: 1px solid #444;
-        }
-        footer {
-            margin-top: 20px;
-        }
-        iframe {
-            width: 100%;
-            height: 300px;
-            border: 0;
-        }
-        /* STYLE NAVIGASI UNTUK HANDPHONE (MOBILE) */
-        @media (max-width: 670px) {
-            .hero-text { font-size: 1.2rem; padding: 15px 20px;}
-            .hero img { min-height: 180px; }
-            .hero { min-height: 180px; }
-            .navbox { 
-                justify-content: center; 
-                flex-wrap: wrap; 
-                gap: 7px;
-                padding: 0 10px;
-                margin: 15px auto;
-            }
-            .navbtn {
-                font-size: 0.85rem; 
-                padding: 8px 12px; 
-                flex-grow: 1; 
-                text-align: center;
-                margin: 0 2px;
-                border-radius: 18px;
-            }
-            .login-container {
-                position: static;
-                margin-bottom: 10px;
-            }
-            #login-btn {
-                font-size: 0.9rem;
-                display: block;
-                width: 90%;
-                margin: 0 auto;
-                max-width: 300px;
-            }
-            main {
-                border-radius: 0;
-            }
-        }
-        /* Sembunyikan elemen tertentu */
-        .hidden {
-            display: none;
-        }
-    </style>
-</head>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produk & Perbaikan Laptop - Cahaya Komputer</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"><link rel="stylesheet" href="style.css"></head>
 <body>
-    <div class="login-container">
-        <a href='keamanan.html' id='login-btn' style='background:#555; border-color:#555;'>Login</a>
-    </div>
-    <section class="hero">
-        <img src="Produk dan perbaikan.png" alt="Laptop Banner" />
-        <div class="hero-text">PRODUK & PERBAIKAN LAPTOP CAHAYA KOMPUTER</div>
-    </section>
+<div id="site-nav" data-active="produk"></div>
 
-<header>
-    <nav class="navbox">
-        <a class='navbtn' href='index.html'>Beranda</a>
-        <a class='navbtn active' href='produk_dan_perbaikan.html'>Produk & Perbaikan</a>
-        <a class='navbtn' href='esteh.html'>Minuman</a>
-    </nav>
-    <h1>Produk & Layanan Perbaikan</h1>
-</header>
-
-<main>
-        <div class="product-list">
-        <h2>Daftar Produk</h2>
-        <p class="promotional-text-produk">
-            Solusi Laptop Second Berkualitas untuk Mahasiswa! Harga terjangkau, performa tetap prima. Kami juga menerima jual beli laptop second Anda dengan harga bersaing. Hubungi kami sekarang!
-        </p>
-        <p style="margin-top:-10px; font-style:italic; color:#666;">*Untuk pembelian dan info stok, silakan hubungi kami via WhatsApp.</p>
-        <ul id="product-items">
-        </ul>
-
-        <div class="add-product">
-            <h3>Tambahkan Produk</h3>
-            <p style="font-size:0.9em; color:#e11d48; font-weight:bold;">*Fitur ini hanya untuk demo dan akan terlihat oleh semua user. Silakan gunakan akses Admin di halaman Keamanan & Login untuk menambahkan/menghapus produk.</p>
-            <form id="add-product-form">
-                <input type="file" id="product-img" accept="image/*" style="margin-bottom:7px;" required>
-                <br>
-                <input type="text" id="product-name" placeholder="Nama Produk" required>
-                <input type="text" id="product-desc" placeholder="Deskripsi Produk" required>
-                <input type="text" id="product-price" placeholder="Harga Produk" required>
-                <button type="submit">Tambah Produk</button>
-            </form>
-        </div>
-        <script>
-            function getProduk() {
-                const data = localStorage.getItem('produk');
-                return data ? JSON.parse(data) : [];
-            }
-            function saveProduk(data) {
-                localStorage.setItem('produk', JSON.stringify(data));
-            }
-            function renderProduk() {
-                // Hapus pengecekan admin status
-                const produk = getProduk();
-                const ul = document.getElementById('product-items');
-                ul.innerHTML = '';
-                if (produk.length === 0) {
-                    // Ubah pesan untuk user biasa
-                    ul.innerHTML = '<li class="product-item">Saat ini belum ada produk yang ditampilkan.</li>';
-                } else {
-                    produk.forEach(function(p, idx) {
-                        const li = document.createElement('li');
-                        li.className = 'product-item';
-                        // Encoding untuk pesan WhatsApp (Link WA Anda adalah 081370795925)
-                        const waMessage = encodeURIComponent(`Halo, saya tertarik dengan produk ${p.nama} (Rp ${p.harga}) yang ada di website. Apakah stoknya tersedia?`);
-                        const waLink = `https://wa.me/6281370795925?text=${waMessage}`;
-
-                        li.innerHTML = `
-                            ${p.gambar ? `<img class="product-img" src="${p.gambar}" alt="Foto Laptop">` : ''}
-                            <div class="product-info">
-                                <div class="product-title">${p.nama}</div>
-                                <div class="product-desc">${p.deskripsi}</div>
-                                <div class="product-price">Rp ${p.harga}</div>
-                                <a href="${waLink}" target="_blank" class="wa-btn"><i class="fab fa-whatsapp"></i> Pesan via WA</a>
-                            </div>
-                            ${sessionStorage.getItem('adminAccess') === 'true' ? `<button class="remove-product-btn" data-index="${idx}">Hapus</button>` : ''} `;
-                        ul.appendChild(li);
-                    });
-                }
-                
-                document.querySelectorAll('.remove-product-btn').forEach(function(btn){
-                    btn.onclick = function() {
-                        const i = Number(btn.getAttribute('data-index'));
-                        const p = getProduk();
-                        p.splice(i,1);
-                        saveProduk(p);
-                        renderProduk();
-                    }
-                });
-                
-                // Tampilkan/sembunyikan form tambah produk berdasarkan status admin
-                const addProductForm = document.querySelector('.add-product');
-                if (sessionStorage.getItem('adminAccess') === 'true') {
-                    addProductForm.classList.remove('hidden');
-                } else {
-                    addProductForm.classList.add('hidden');
-                }
-            }
-            document.getElementById('add-product-form').addEventListener('submit', function(e) {
-                e.preventDefault();
-                const nama = document.getElementById('product-name').value;
-                const deskripsi = document.getElementById('product-desc').value;
-                const harga = document.getElementById('product-price').value;
-                const imgInput = document.getElementById('product-img');
-                if(imgInput.files && imgInput.files[0]){
-                  const reader = new FileReader();
-                  reader.onload = function(event){
-                    const gambar = event.target.result;
-                    pushProduk({nama, deskripsi, harga, gambar});
-                  }
-                  reader.readAsDataURL(imgInput.files[0]);
-                }else{
-                  pushProduk({nama, deskripsi, harga, gambar:""});
-                }
-            });
-
-            function pushProduk(produkBaru){
-                const produk = getProduk();
-                produk.push(produkBaru);
-                saveProduk(produk);
-                renderProduk();
-                
-                document.getElementById('add-product-form').reset();
-                
-                // Panggil render di index.html jika ada (untuk update langsung)
-                if (window.opener && typeof window.opener.renderNewProduk === 'function') {
-                    window.opener.renderNewProduk();
-                }
-            }
-            renderProduk();
-        </script>
-    </div>
-    
-    <h2>Layanan Perbaikan Laptop</h2>
-    <p class="promotional-text-service">
-        Laptop Anda bermasalah? Jangan khawatir! Kami melayani service segala jenis kerusakan laptop dengan teknisi berpengalaman dan harga yang bersahabat di kantong. Ajukan permintaan service di bawah ini!
-    </p>
-    <div class="service-form">
-        <h3>Form Permintaan Service Laptop</h3>
-        <p style="font-size:0.9em; color:#e11d48; font-weight:bold;">*Setelah kirim, segera chat WA Admin agar lebih cepat direspon!</p>
-        <form id="form-service">
-            <label for="user-name" class="service-label">Nama Lengkap Anda:</label>
-            <input type="text" id="user-name" placeholder="Masukkan Nama Lengkap" required>
-            
-            <label for="user-whatsapp" class="service-label">Nomor WhatsApp (Contoh: 0812xxxxxx):</label>
-            <input type="text" id="user-whatsapp" placeholder="Nomor WhatsApp" pattern="[0-9]{8,15}" title="Masukkan nomor WhatsApp yang valid (hanya angka)" required>
-            
-            <label for="komentar" class="service-label">Masalah/Keluhan dan Perkiraan Waktu Kedatangan:</label>
-            <textarea id="komentar" placeholder="Contoh: Laptop mati total, rencana datang hari ini pukul 14.00" required></textarea>
-            
-            <button type="submit">Kirim Permintaan Perbaikan</button>
-        </form>
-    </div>
+<section class="hero">
+  <div class="dots"></div><div class="blob" style="width:200px;height:200px;left:-50px;top:60px"></div>
+  <div class="hero-in">
     <div>
-        <ul class="service-list" id="list-service"></ul>
+      <span class="chip"><i class="fas fa-screwdriver-wrench"></i> Jual Beli &amp; Servis</span>
+      <h1>PRODUK &amp;<br><span>PERBAIKAN LAPTOP</span></h1>
+      <p>Solusi laptop second berkualitas untuk mahasiswa. Harga terjangkau, performa tetap prima. Kami juga menerima jual beli laptop second Anda dengan harga bersaing.</p>
+      <div class="hero-btns"><a class="btn btn-white" href="#produk"><i class="fas fa-laptop"></i> Lihat Produk</a><a class="btn btn-line" href="#servis"><i class="fas fa-screwdriver-wrench"></i> Ajukan Servis</a></div>
     </div>
-    <script>
-        function getServiceList() {
-            let data = localStorage.getItem('service-laptop-list');
-            return data ? JSON.parse(data) : [];
-        }
-        function saveServiceList(data) {
-            localStorage.setItem('service-laptop-list', JSON.stringify(data));
-        }
-        function renderServices() {
-            const isAdminLoggedIn = sessionStorage.getItem('adminAccess') === 'true'; // Cek status admin
-            const arr = getServiceList();
-            const ul = document.getElementById('list-service');
-            ul.innerHTML = '';
-            if (!arr.length) {
-                ul.innerHTML = '<li class="service-item">Belum ada permintaan service. Silakan ajukan melalui formulir di atas.</li>';
-                return;
-            }
-            arr.forEach((svc,idx) => {
-                const li = document.createElement('li');
-                li.className = 'service-item';
-                li.innerHTML = `
-                    <span class="service-komentar"><b>Pengirim:</b> ${svc.nama} (<a href="https://wa.me/62${svc.wa.replace(/^0/,'')}" target="_blank">${svc.wa}</a>)</span>
-                    <span style="margin-top:5px;"><b>Keluhan:</b> ${svc.komentar}</span>
-                    ${isAdminLoggedIn ? `<button class="remove-service-btn" data-index="${idx}">Hapus</button>` : ''} 
-                    <div class="balasan-list">
-                        ${svc.balasan && svc.balasan.length ? svc.balasan.map(b => `<div class="balasan-item"><span class="balasan">Balasan Admin:</span> ${b}</div>`).join('') : ''}
-                        <form class="balasan-form ${isAdminLoggedIn ? '' : 'hidden'}" data-index="${idx}"> 
-                            <textarea placeholder="Tulis balasan Admin..." required></textarea>
-                            <button type="submit">Balas</button>
-                        </form>
-                    </div>
-                `;
-                ul.appendChild(li);
-            });
-            
-            document.querySelectorAll('.remove-service-btn').forEach(function(btn){
-                btn.onclick = function(){
-                    const idx = Number(btn.getAttribute('data-index'));
-                    const arr = getServiceList();
-                    arr.splice(idx,1);
-                    saveServiceList(arr);
-                    renderServices();
-                }
-            });
-            
-            document.querySelectorAll('.balasan-form').forEach(function(form){
-                form.onsubmit = function(e){
-                    e.preventDefault();
-                    const idx = Number(form.getAttribute('data-index'));
-                    const textarea = form.querySelector('textarea');
-                    const text = textarea.value.trim();
-                    if(!text) return;
-                    const arr = getServiceList();
-                    if(!arr[idx].balasan) arr[idx].balasan = [];
-                    arr[idx].balasan.push(text);
-                    saveServiceList(arr);
-                    renderServices();
-                };
-            });
-        }
-        document.getElementById('form-service').addEventListener('submit', function(e){
-            e.preventDefault();
-            const nama = document.getElementById('user-name').value.trim();
-            const wa = document.getElementById('user-whatsapp').value.trim();
-            const val = document.getElementById('komentar').value.trim();
-
-            if(nama && wa && val){
-                const arr = getServiceList();
-                arr.push({ 
-                    nama: nama,
-                    wa: wa,
-                    komentar: val, 
-                    balasan: [] 
-                });
-                saveServiceList(arr);
-                renderServices();
-                document.getElementById('form-service').reset();
-                
-                // Pesan setelah berhasil submit
-                const waMessageService = encodeURIComponent(`Halo Admin, saya baru saja mengajukan permintaan service atas nama ${nama} dengan keluhan: ${val}. Mohon direspon.`);
-                const waLinkService = `https://wa.me/6281370795925?text=${waMessageService}`;
-                
-                if (confirm(`Permintaan Service berhasil dikirim! Silakan klik OK untuk menghubungi Admin via WhatsApp agar lebih cepat direspon, atau batalkan untuk menunggu balasan di halaman ini.`)) {
-                    window.open(waLinkService, '_blank');
-                }
-            }
-        });
-        renderServices();
-    </script>
-</main>
-<section id="kontak-kami">
-    <h3>Kontak Kami</h3>
-    <p>Nama Toko: Cahaya Komputer</p>
-    <p>Nomor Pemilik: 081370795925</p>
-    <p>Alamat: Jl. Binakrida UNRI, Simpang Baru, Kec. Tampan, Kota Pekanbaru, Riau 28292</p>
-
-    <div class="social-media" style="margin-top: 20px;">
-        <a href="https://wa.me/6281370795925" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-        <a href="https://www.instagram.com/cahayakomputerpekanbaru?igsh=MWt6bTBland4aWhuMg==" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="https://www.facebook.com/share/17iC6K633s/" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+    <div class="hero-art">
+      <div class="art a1" data-art="laptop:0"></div><div class="art a2" data-art="laptop:4"></div><div class="art a3" data-art="laptop:3"></div>
     </div>
-    
-    <h2 style="margin-top: 40px;">Lokasi Toko Kami</h2>
-    <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15957.513560742197!2d101.3789512!3d0.5090123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31d5ac919d71c1b1%3A0xf695786d7730e150!2sJl.%20Binakrida%2C%20Simpang%20Baru%2C%20Kec.%20Tampan%2C%20Kota%20Pekanbaru%2C%20Riau!5e0!3m2!1sid!2sid!4v1700678229411!5m2!1sid!2sid"
-        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        
-    <div class="copyright">
-        <p>© 2025 Cahaya Komputer. Semua hak dilindungi.</p>
-    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40c240 60 480 60 720 20s480-50 720 0v20H0z" fill="#f4f7ff"/></svg>
 </section>
 
+<section class="wrap" id="produk">
+  <div class="sec-title"><h2>Katalog Laptop</h2><p>Tipe laptop yang biasa tersedia di toko. Untuk pembelian dan info stok, hubungi kami via WhatsApp.</p></div>
+  <div class="grid" id="katalog"></div>
+</section>
+
+<section class="band"><div class="wrap">
+  <div class="sec-title"><h2>Daftar Produk Tersedia</h2></div>
+  <ul class="plist" id="product-items"></ul>
+  <div class="panel add-product hidden">
+    <h3>Tambahkan Produk</h3>
+    <p class="note">*Hanya admin yang melihat form ini.</p>
+    <form id="add-product-form">
+      <input type="file" id="product-img" accept="image/*">
+      <input type="text" id="product-name" placeholder="Nama Produk" required>
+      <input type="text" id="product-desc" placeholder="Deskripsi Produk" required>
+      <input type="text" id="product-price" placeholder="Harga Produk (harga jual / harga promo)" required>
+      <input type="text" id="product-old" placeholder="Harga Normal sebelum diskon (isi hanya jika sedang promo)">
+      <button type="submit">Tambah Produk</button>
+    </form>
+  </div>
+</div></section>
+
+<section class="wrap" id="servis">
+  <div class="sec-title"><h2>Layanan Perbaikan Laptop</h2><p>Laptop bermasalah? Kami melayani servis berbagai kerusakan dengan teknisi berpengalaman dan harga bersahabat.</p></div>
+  <div class="grid">
+    <div class="card"><div class="tile"><i class="fas fa-display"></i></div><h3>Layar / LCD</h3><p>Layar pecah, bergaris, atau mati.</p></div>
+    <div class="card"><div class="tile c2"><i class="fas fa-keyboard"></i></div><h3>Keyboard</h3><p>Tombol rusak atau tidak berfungsi.</p></div>
+    <div class="card"><div class="tile c3"><i class="fas fa-battery-full"></i></div><h3>Baterai &amp; Charger</h3><p>Baterai drop atau tidak mengisi.</p></div>
+    <div class="card"><div class="tile c4"><i class="fab fa-windows"></i></div><h3>Install Ulang</h3><p>Windows lambat, error, atau kena virus.</p></div>
+    <div class="card"><div class="tile"><i class="fas fa-memory"></i></div><h3>Upgrade RAM &amp; SSD</h3><p>Bikin laptop lama terasa ngebut.</p></div>
+    <div class="card"><div class="tile c2"><i class="fas fa-fan"></i></div><h3>Bersih &amp; Thermal Paste</h3><p>Atasi laptop panas dan kipas berisik.</p></div>
+  </div>
+
+  <div class="panel">
+    <h3>Form Permintaan Service Laptop</h3>
+    <p class="note">*Setelah kirim, segera chat WA Admin agar lebih cepat direspon!</p>
+    <form id="form-service">
+      <label for="user-name" class="service-label">Nama Lengkap Anda:</label>
+      <input type="text" id="user-name" placeholder="Masukkan Nama Lengkap" required>
+      <label for="user-whatsapp" class="service-label">Nomor WhatsApp (Contoh: 0812xxxxxx):</label>
+      <input type="text" id="user-whatsapp" placeholder="Nomor WhatsApp" pattern="[0-9]{8,15}" title="Masukkan nomor WhatsApp yang valid (hanya angka)" required>
+      <label for="komentar" class="service-label">Masalah/Keluhan dan Perkiraan Waktu Kedatangan:</label>
+      <textarea id="komentar" placeholder="Contoh: Laptop mati total, rencana datang hari ini pukul 14.00" required></textarea>
+      <button type="submit">Kirim Permintaan Perbaikan</button>
+    </form>
+  </div>
+  <ul class="service-list" id="list-service"></ul>
+</section>
+
+<section id="kontak-kami"></section>
+
+<script src="art.js"></script>
+<script>
+  document.getElementById('katalog').innerHTML = Art.LAPTOPS.map(function(l,i){
+    var wa=encodeURIComponent('Halo, saya cari laptop tipe '+l.name+'. Apakah ada stoknya?');
+    return '<div class="card"><span class="tag">'+l.name+'</span><div class="art" data-art="laptop:'+i+'"></div><h3>Laptop '+l.name+'</h3><p>'+l.d+'</p><a class="wa-btn" target="_blank" href="https://wa.me/6281370795925?text='+wa+'"><i class="fab fa-whatsapp"></i> Tanya Stok</a></div>';
+  }).join(''); Art.fill();
+
+  /* ---------- PRODUK ---------- */
+  function num(s){return parseInt(String(s||'').replace(/\D/g,''),10)||0;}
+  function disc(p){var a=num(p.hargaAsli),b=num(p.harga);return(a>b&&b>0)?Math.round((a-b)/a*100):0;}
+  function getProduk(){var d=localStorage.getItem('produk');return d?JSON.parse(d):[];}
+  function saveProduk(d){localStorage.setItem('produk',JSON.stringify(d));}
+  function renderProduk(){
+    var admin=sessionStorage.getItem('adminAccess')==='true', list=getProduk(), ul=document.getElementById('product-items');
+    if(!list.length) ul.innerHTML='<li class="empty">Saat ini belum ada produk yang ditampilkan.</li>';
+    else ul.innerHTML=list.map(function(p,i){
+      var wa=encodeURIComponent('Halo, saya tertarik dengan produk '+p.nama+' (Rp '+p.harga+') yang ada di website. Apakah stoknya tersedia?');
+      var img=p.gambar?'<img src="'+p.gambar+'" alt="Foto '+p.nama+'">':Art.laptop(i);
+      var d=disc(p);
+      return '<li class="pcard">'+(d?'<span class="ribbon">-'+d+'%</span>':'')+'<div class="pimg">'+img+'</div><div class="pbody"><h4>'+p.nama+'</h4><p>'+p.deskripsi+'</p><div class="price">Rp '+p.harga+(d?' <s class="old-price">Rp '+p.hargaAsli+'</s>':'')+'</div><a class="wa-btn" target="_blank" href="https://wa.me/6281370795925?text='+wa+'"><i class="fab fa-whatsapp"></i> Pesan via WA</a></div>'+(admin?'<button class="remove-product-btn" data-index="'+i+'">Hapus</button><button class="promo-btn" data-index="'+i+'">Atur Promo</button>':'')+'</li>';
+    }).join('');
+    document.querySelectorAll('.remove-product-btn').forEach(function(b){b.onclick=function(){var p=getProduk();p.splice(+b.dataset.index,1);saveProduk(p);renderProduk();};});
+    document.querySelectorAll('.promo-btn').forEach(function(b){b.onclick=function(){
+      var a=getProduk(),i=+b.dataset.index,v=prompt('Harga NORMAL sebelum diskon untuk "'+a[i].nama+'"?\n(Harga jual sekarang: Rp '+a[i].harga+')\nKosongkan untuk menghapus promo.',a[i].hargaAsli||'');
+      if(v===null)return;a[i].hargaAsli=v.trim();saveProduk(a);renderProduk();};});
+    document.querySelector('.add-product').classList.toggle('hidden',!admin);
+  }
+  function pushProduk(x){var p=getProduk();p.push(x);saveProduk(p);renderProduk();document.getElementById('add-product-form').reset();}
+  document.getElementById('add-product-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nama=document.getElementById('product-name').value,deskripsi=document.getElementById('product-desc').value,harga=document.getElementById('product-price').value,hargaAsli=document.getElementById('product-old').value.trim(),f=document.getElementById('product-img').files[0];
+    if(f){var r=new FileReader();r.onload=function(ev){pushProduk({nama:nama,deskripsi:deskripsi,harga:harga,hargaAsli:hargaAsli,gambar:ev.target.result});};r.readAsDataURL(f);}
+    else pushProduk({nama:nama,deskripsi:deskripsi,harga:harga,hargaAsli:hargaAsli,gambar:''});
+  });
+  renderProduk();
+
+  /* ---------- SERVICE ---------- */
+  function getServiceList(){var d=localStorage.getItem('service-laptop-list');return d?JSON.parse(d):[];}
+  function saveServiceList(d){localStorage.setItem('service-laptop-list',JSON.stringify(d));}
+  function renderServices(){
+    var admin=sessionStorage.getItem('adminAccess')==='true', arr=getServiceList(), ul=document.getElementById('list-service');
+    ul.innerHTML='';
+    if(!arr.length){ul.innerHTML='<li class="service-item">Belum ada permintaan service. Silakan ajukan melalui formulir di atas.</li>';return;}
+    arr.forEach(function(svc,idx){
+      var li=document.createElement('li');li.className='service-item';
+      li.innerHTML='<span><b>Pengirim:</b> '+svc.nama+' (<a href="https://wa.me/62'+svc.wa.replace(/^0/,'')+'" target="_blank">'+svc.wa+'</a>)</span><span><b>Keluhan:</b> '+svc.komentar+'</span>'+(admin?'<button class="remove-service-btn" data-index="'+idx+'">Hapus</button>':'')+'<div class="balasan-list">'+((svc.balasan||[]).map(function(b){return '<div class="balasan-item"><span class="balasan">Balasan Admin:</span> '+b+'</div>';}).join(''))+'<form class="balasan-form '+(admin?'':'hidden')+'" data-index="'+idx+'"><textarea placeholder="Tulis balasan Admin..." required></textarea><button type="submit">Balas</button></form></div>';
+      ul.appendChild(li);
+    });
+    document.querySelectorAll('.remove-service-btn').forEach(function(b){b.onclick=function(){var a=getServiceList();a.splice(+b.dataset.index,1);saveServiceList(a);renderServices();};});
+    document.querySelectorAll('.balasan-form').forEach(function(f){f.onsubmit=function(e){e.preventDefault();var i=+f.dataset.index,t=f.querySelector('textarea').value.trim();if(!t)return;var a=getServiceList();(a[i].balasan=a[i].balasan||[]).push(t);saveServiceList(a);renderServices();};});
+  }
+  document.getElementById('form-service').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nama=document.getElementById('user-name').value.trim(),wa=document.getElementById('user-whatsapp').value.trim(),val=document.getElementById('komentar').value.trim();
+    if(!(nama&&wa&&val))return;
+    var arr=getServiceList();arr.push({nama:nama,wa:wa,komentar:val,balasan:[]});saveServiceList(arr);renderServices();document.getElementById('form-service').reset();
+    var link='https://wa.me/6281370795925?text='+encodeURIComponent('Halo Admin, saya baru saja mengajukan permintaan service atas nama '+nama+' dengan keluhan: '+val+'. Mohon direspon.');
+    if(confirm('Permintaan Service berhasil dikirim! Klik OK untuk menghubungi Admin via WhatsApp agar lebih cepat direspon, atau batalkan untuk menunggu balasan di halaman ini.'))window.open(link,'_blank');
+  });
+  renderServices();
+</script>
 <script src="auth.js"></script>
-</body>
-</html>
+</body></html>
